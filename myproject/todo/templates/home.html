@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List App</title>
+    <style>
+        body { font-family: Arial; width: 50%; margin: auto; margin-top: 50px; }
+        .completed { text-decoration: line-through; color: gray; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 10px; }
+        a { margin-left: 10px; text-decoration: none; }
+        .btn-delete { color: red; }
+        .btn-complete { color: green; }
+    </style>
+</head>
+<body>
+    <h2>My To-Do List</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+            <li class="{% if task.completed %}completed{% endif %}">
+                {{ task.title }}
+
+                {% if not task.completed %}
+                    <a class="btn-complete" href="/complete/{{ task.id }}">✔ Complete</a>
+                {% endif %}
+
+                <a class="btn-delete" href="/delete/{{ task.id }}">❌ Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
